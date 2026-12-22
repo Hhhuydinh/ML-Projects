@@ -49,4 +49,4 @@ using historical market data and machine learning.
 ## Currently Learning
 - Finished Andrej Karpathy "Neural Network: Zero to Hero": Micrograd, Parts 1-5 of Makemore
 - Built LSTM stock predictor with PyTorch
-- Next: Exploring transformer architectures
+- Next: Working on Blind Trading Project
