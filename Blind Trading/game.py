@@ -1,8 +1,17 @@
+import data_test as dt
+
 cash = float(input("Starting amount: "))
 invested = 0
-changes = [0.10, -0.10, 0.05] # Fake data for now
+history = dt.changes[:10]
+changes = dt.changes[10:15]
 decisions = ["b", "s", "h"]
+start = cash
 
+print("Last 10 Day Changes")
+for i in history:
+    print(f"{i:+.2%}")
+
+# player
 for change in changes:
     decision = input("What would you like to do? (B: buy) (S: sell) (H: hold): ").lower()
 
@@ -13,7 +22,7 @@ for change in changes:
         amount = float(input("How much to buy? "))
 
         while amount > cash or amount < 0:
-            amount = float(input(f"Please enter a valid amount, your current balance {cash}:  "))
+            amount = float(input(f"Please enter a valid amount, your current balance {cash:.2f}:  "))
 
         cash -= amount
 
@@ -24,7 +33,7 @@ for change in changes:
         amount = float(input("How much are you selling? "))
 
         while amount > invested or amount < 0:
-            amount = float(input(f"Please enter a valid amount, your current investment {invested}: " ))
+            amount = float(input(f"Please enter a valid amount, your current investment {invested:.2f}: " ))
 
         invested -= amount
 
@@ -32,4 +41,20 @@ for change in changes:
 
     invested += (invested * change)
 
-    print("Cash:", cash, "Invested:", invested, "Total:", cash + invested)
+    print(f"Today: {change:+.2%}")
+
+    print(f"Cash: {cash:.2f}, Invested: {invested:.2f}, Total: {(cash + invested):.2f}")
+
+# buy and hold
+hold_value = start
+
+for change in changes:
+    hold_value += (hold_value * change)
+
+
+total = cash + invested
+my_return = (total - start) / start
+print(f"Your return: {my_return:+.2%}")
+
+buy_hold = (hold_value - start) / start
+print(f"Buy and Hold: {buy_hold:+.2%}")
