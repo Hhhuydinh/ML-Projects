@@ -10,3 +10,5 @@ changes = close.pct_change().dropna().tolist()
 # print(changes[:3])
 # print(len(changes))
 
+dates = close.pct_change().dropna().index
+# print(dates[:3])
