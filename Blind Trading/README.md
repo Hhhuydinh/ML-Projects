@@ -1,33 +1,38 @@
 # Blind Trading
 
-A practice trading game where you trade fake money without knowing which stock it is or when it happened.
+A practice trading game using real stock data. You trade fake money without knowing when the prices happened, then see whether you did better than buying and holding.
 
-**Status:** early version. It runs in the terminal on three days of made-up price changes.
+**Status:** early version that runs in the terminal, using AAPL daily data from 2025.
 
 ## How to run it
 
-You need Python 3. From the project folder:
+You need Python 3, yfinance and an internet connection.
 
 ```
+pip install yfinance
 python game.py
 ```
 
 ## How to play
 
 1. Enter your starting amount.
-2. Each day, choose an action:
+2. Look at the previous 10 days of price changes.
+3. For each of 5 trading days, choose an action:
    - `b` (buy): invest up to the cash you have
    - `s` (sell): take out up to what you have invested
    - `h` (hold): change nothing
-3. The day's price change is applied to your invested money.
-4. Your cash, invested amount and total are shown.
+4. After each choice, that day's change is revealed and your balance updates.
+5. At the end, you see:
+   - your return
+   - the buy-and-hold return over the same days
+   - the dates you traded
 
-The game ends after three days.
+The stretch of dates is picked at random each game.
 
 ## Planned features
 
-- Real daily stock data
-- A secretly chosen stock and time period, revealed at the end
-- Past daily changes shown as percentages, never prices
-- Games of up to 60 trading days, with the option to stop early
-- Scoring against buy-and-hold and random players
+- A random, hidden stock
+- Longer games (up to 60 days), with the option to stop early
+- Comparison with random players
+- An AI opponent
+- A website version
