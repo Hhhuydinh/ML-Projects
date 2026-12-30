@@ -5,25 +5,29 @@ stocks = ["MSFT", "AAPL", "NVDA", "GOOGL"]
 ticker = random.choice(stocks)
 all_changes, dates = dt.get_data(ticker)
 
-start_day = random.randint(10, 244)
+game_length = 60
+
+start_day = random.randint(10, len(all_changes) - game_length)
 
 cash = float(input("Starting amount: "))
 invested = 0
 history = all_changes[start_day - 10 : start_day]
-changes = all_changes[start_day : start_day + 5]
-decisions = ["b", "s", "h"]
+changes = all_changes[start_day : start_day + game_length]
+decisions = ["b", "s", "h", "q"]
 start = cash
 
 print("Last 10 Day Changes")
 for i in history:
     print(f"{i:+.2%}")
 
+days_played = 0
+
 # player
 for change in changes:
-    decision = input("What would you like to do? (B: buy) (S: sell) (H: hold): ").lower()
+    decision = input("What would you like to do? (B: buy) (S: sell) (H: hold) (Q: quit): ").lower()
 
     while decision not in decisions:
-        decision = input("Please enter a valid decision: (B: buy) (S: sell) (H: hold): ").lower()
+        decision = input("Please enter a valid decision: (B: buy) (S: sell) (H: hold) (Q: quit): ").lower()
 
     if decision == "b":
         amount = float(input("How much to buy? "))
@@ -46,20 +50,29 @@ for change in changes:
 
         cash += amount
 
+    elif decision == "q":
+        break
+
     invested += (invested * change)
 
     print(f"Today: {change:+.2%}")
 
     print(f"Cash: {cash:.2f}, Invested: {invested:.2f}, Total: {(cash + invested):.2f}")
 
+    days_played += 1
+
 # buy and hold
 hold_value = start
 
-for change in changes:
+for change in changes[:days_played]:
     hold_value += (hold_value * change)
 
-first = dates[start_day]
-last = dates[start_day + 4]
+if days_played == 0:
+    print(f"You quit before trading. The stock was {ticker}")
+else:
+    first = dates[start_day]
+    last = dates[start_day + days_played - 1]
+    print(f"You traded {ticker} from {first:%Y-%m-%d} to {last:%Y-%m-%d}")
 
 total = cash + invested
 my_return = (total - start) / start
@@ -67,5 +80,3 @@ print(f"Your return: {my_return:+.2%}")
 
 buy_hold = (hold_value - start) / start
 print(f"Buy and Hold: {buy_hold:+.2%}")
-
-print(f"You traded {ticker} from {first:%Y-%m-%d} to {last:%Y-%m-%d}")
