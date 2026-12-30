@@ -14,4 +14,4 @@ def get_data(ticker):
     dates = close.pct_change().dropna().index
     # print(dates[:3])
 
-    return changes, date
+    return changes, dates
