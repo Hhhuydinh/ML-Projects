@@ -91,5 +91,10 @@ print(f"Your return: {my_return:+.2%}")
 buy_hold = (hold_value - start) / start
 print(f"Buy and Hold: {buy_hold:+.2%}")
 
-random_player = run_random(start, changes[:days_played])
-print(f"Random Player: {random_player:+.2%}")
+beaten = 0
+for i in range(1000): # simulate 1000 random players
+    result = run_random(start, changes[:days_played])
+    if my_return > result:
+        beaten += 1
+
+print(f"You beat {beaten / 1000:.0%} of random players")
