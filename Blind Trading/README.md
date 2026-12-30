@@ -2,7 +2,7 @@
 
 A practice trading game using real stock data. You trade fake money without knowing when the prices happened, then see whether you did better than buying and holding.
 
-**Status:** early version that runs in the terminal, using AAPL daily data from 2025.
+**Status:** early version that runs in the terminal, using AAPL, GOOGL, NVDA, MSFT daily data from 2025.
 
 ## How to run it
 
