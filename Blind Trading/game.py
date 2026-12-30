@@ -1,12 +1,16 @@
 import data_test as dt
 import random
 
+stocks = ["MSFT", "AAPL", "NVDA", "GOOGL"]
+ticker = random.choice(stocks)
+all_changes, dates = dt.get_data(ticker)
+
 start_day = random.randint(10, 244)
 
 cash = float(input("Starting amount: "))
 invested = 0
-history = dt.changes[start_day - 10 : start_day]
-changes = dt.changes[start_day : start_day + 5]
+history = all_changes[start_day - 10 : start_day]
+changes = all_changes[start_day : start_day + 5]
 decisions = ["b", "s", "h"]
 start = cash
 
@@ -54,8 +58,8 @@ hold_value = start
 for change in changes:
     hold_value += (hold_value * change)
 
-first = dt.dates[start_day]
-last = dt.dates[start_day + 4]
+first = dates[start_day]
+last = dates[start_day + 4]
 
 total = cash + invested
 my_return = (total - start) / start
@@ -64,4 +68,4 @@ print(f"Your return: {my_return:+.2%}")
 buy_hold = (hold_value - start) / start
 print(f"Buy and Hold: {buy_hold:+.2%}")
 
-print(f"You traded AAPL from {first:%Y-%m-%d} to {last:%Y-%m-%d}")
+print(f"You traded {ticker} from {first:%Y-%m-%d} to {last:%Y-%m-%d}")
