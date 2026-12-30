@@ -1,10 +1,20 @@
 import data_test as dt
 import random
 
+# random player
+def run_random(start, day_changes):
+    random_value = start
+    for change in day_changes:
+        if random.choice([True, False]):
+            random_value += (random_value * change)
+    return (random_value - start) / start
+
+# stocks
 stocks = ["MSFT", "AAPL", "NVDA", "GOOGL"]
 ticker = random.choice(stocks)
 all_changes, dates = dt.get_data(ticker)
 
+# game length
 game_length = 60
 
 start_day = random.randint(10, len(all_changes) - game_length)
@@ -80,3 +90,6 @@ print(f"Your return: {my_return:+.2%}")
 
 buy_hold = (hold_value - start) / start
 print(f"Buy and Hold: {buy_hold:+.2%}")
+
+random_player = run_random(start, changes[:days_played])
+print(f"Random Player: {random_player:+.2%}")
